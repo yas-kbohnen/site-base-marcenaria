@@ -166,8 +166,16 @@ main:focus { outline: none; }
 /* ---------- Etapas ---------- */
 
 .etapas { display: grid; gap: 32px; padding: 0; list-style: none; counter-reset: etapa; }
-.etapas li { display: grid; gap: 8px; align-content: start; counter-increment: etapa; }
-.etapas li::before { content: counter(etapa); font-size: 2.75rem; font-weight: 600; line-height: 1; }
+.etapas li {
+  display: grid;
+  grid-template-columns: auto 1fr;
+  gap: 8px 12px;
+  align-items: baseline;
+  align-content: start;
+  counter-increment: etapa;
+}
+.etapas li::before { content: counter(etapa); font-size: 2.25rem; font-weight: 600; line-height: 1; }
+.etapas p { grid-column: 1 / -1; }
 
 /* ---------- Dúvidas ---------- */
 
