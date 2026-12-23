@@ -1,0 +1,181 @@
+<!DOCTYPE html>
+<html lang="pt-BR">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+
+  <!-- prévia:início (gerado a partir do config.js por ferramentas/atualizar-previa.js; não edite à mão) -->
+  <title>Marcenaria Veio | Veja o roupeiro antes de pedir</title>
+  <meta name="description" content="Troque o acabamento e os puxadores, veja o roupeiro mudar na hora e peça o orçamento pelo WhatsApp.">
+  <meta name="robots" content="noindex">
+  <meta name="theme-color" content="#dfe8e1">
+  <meta property="og:type" content="website">
+  <meta property="og:locale" content="pt_BR">
+  <meta property="og:site_name" content="Marcenaria Veio">
+  <meta property="og:title" content="Marcenaria Veio | Veja o roupeiro antes de pedir">
+  <meta property="og:description" content="Troque o acabamento e os puxadores, veja o roupeiro mudar na hora e peça o orçamento pelo WhatsApp.">
+  <meta property="og:url" content="https://yas-kbohnen.github.io/site-base-marcenaria/">
+  <meta property="og:image" content="https://yas-kbohnen.github.io/site-base-marcenaria/imagens/previa.jpg">
+  <meta property="og:image:type" content="image/jpeg">
+  <meta property="og:image:width" content="1200">
+  <meta property="og:image:height" content="630">
+  <meta name="twitter:card" content="summary_large_image">
+  <!-- prévia:fim -->
+
+  <link rel="icon" href="imagens/favicon.svg" type="image/svg+xml">
+  <link rel="preload" href="fontes/outfit.woff2" as="font" type="font/woff2" crossorigin>
+  <link rel="stylesheet" href="css/estilo.css">
+  <script src="config.js"></script>
+  <script>
+    // Aplica as cores do cliente antes de a página aparecer.
+    for (const [nome, cor] of Object.entries(CONFIG.cores)) {
+      document.documentElement.style.setProperty(`--${nome}`, cor);
+    }
+    document.documentElement.style.setProperty("--acabamento", CONFIG.acabamentos[0].cor);
+  </script>
+</head>
+<body>
+  <a class="pular" href="#conteudo">Pular para o conteúdo</a>
+
+  <header class="topo largura">
+    <p class="marca" data-config="nome"></p>
+    <nav aria-label="Principal">
+      <a href="#projetos">Projetos</a>
+      <a href="#etapas">Como funciona</a>
+      <a href="#duvidas">Dúvidas</a>
+    </nav>
+  </header>
+
+  <main id="conteudo" tabindex="-1">
+    <noscript>
+      <p class="aviso largura">Ative o JavaScript do navegador para escolher o acabamento e pedir o orçamento.</p>
+    </noscript>
+
+    <section class="seletor largura" aria-labelledby="titulo-seletor">
+      <div class="seletor-texto">
+        <h1 id="titulo-seletor">Veja o roupeiro antes de pedir</h1>
+        <p class="chamada">Troque o acabamento e os puxadores. Quando gostar, mande a combinação e receba um orçamento.</p>
+      </div>
+
+      <div class="palco">
+        <svg id="roupeiro" viewBox="0 0 640 560" role="img" aria-label="Roupeiro de quatro portas com nichos e gavetas">
+          <rect class="parede" width="640" height="470"/>
+          <rect class="piso" y="470" width="640" height="90"/>
+          <rect class="sombra" x="40" y="484" width="560" height="14"/>
+
+          <rect class="madeira" x="50" y="40" width="540" height="450"/>
+          <rect class="nicho" x="300" y="50" width="120" height="270"/>
+          <path class="madeira" d="M300 132h120v8H300zM300 222h120v8H300z"/>
+
+          <g class="objetos">
+            <path class="amarelo" d="M316 82h13v50h-13zM320 304h76v16h-76z"/>
+            <path class="claro" d="M331 74h11v58h-11zM372 222q-8-34 12-44q20 10 12 44z"/>
+            <path class="verde" d="M344 88h15v44h-15zM314 288h76v16h-76z"/>
+          </g>
+
+          <path class="juntas" d="M50 40H590V490H50zM50 480H590M175 40V480M300 40V480M420 40V480M505 40V480M300 320H420M300 373H420M300 426H420"/>
+
+          <path class="puxador puxador-barra" data-desenho="barra" d="M164 210v110M186 210v110M494 210v110M516 210v110M342 334h36M342 387h36M342 440h36"/>
+          <path class="puxador puxador-cava" data-desenho="cava" d="M172 60V470M178 60V470M502 60V470M508 60V470M304 324h112M304 377h112M304 430h112" hidden/>
+        </svg>
+      </div>
+
+      <div class="controles">
+        <div role="group" aria-labelledby="rotulo-acabamento">
+          <p class="rotulo"><span id="rotulo-acabamento">Acabamento</span>: <span id="nome-acabamento"></span></p>
+          <div class="opcoes" id="acabamentos"></div>
+        </div>
+        <div role="group" aria-labelledby="rotulo-puxador">
+          <p class="rotulo" id="rotulo-puxador">Puxador</p>
+          <div class="opcoes" id="puxadores"></div>
+        </div>
+        <a class="botao" href="#pedido">Pedir orçamento desta combinação</a>
+      </div>
+    </section>
+
+    <section id="projetos" class="faixa-branca" aria-labelledby="titulo-projetos">
+      <div class="largura bloco">
+        <h2 id="titulo-projetos">Já montados por aí</h2>
+        <div class="projetos" id="lista-projetos"></div>
+      </div>
+    </section>
+
+    <section id="etapas" class="largura bloco" aria-labelledby="titulo-etapas">
+      <h2 id="titulo-etapas">Da medida à montagem</h2>
+      <ol class="etapas">
+        <li>
+          <h3>Medição</h3>
+          <p>Vamos até a sua casa em <span data-config="cidade"></span> e conferimos cada parede.</p>
+        </li>
+        <li>
+          <h3>Desenho</h3>
+          <p>Você vê o projeto e ajusta antes de fabricar.</p>
+        </li>
+        <li>
+          <h3>Fabricação</h3>
+          <p>Corte, borda e pré-montagem na nossa oficina.</p>
+        </li>
+        <li>
+          <h3>Montagem</h3>
+          <p>Instalamos, regulamos as portas e limpamos tudo.</p>
+        </li>
+      </ol>
+    </section>
+
+    <section id="duvidas" class="faixa-branca" aria-labelledby="titulo-duvidas">
+      <div class="largura bloco duvidas">
+        <h2 id="titulo-duvidas">Antes de pedir</h2>
+        <div class="respostas">
+          <div>
+            <h3>Preciso saber as medidas exatas?</h3>
+            <p>Não. Uma medida aproximada serve para o primeiro valor. Depois medimos no local.</p>
+          </div>
+          <div>
+            <h3>Quanto tempo leva?</h3>
+            <p><span data-config="prazo"></span>, a contar da aprovação do projeto.</p>
+          </div>
+          <div>
+            <h3>Tem garantia?</h3>
+            <p><span data-config="garantia"></span>, incluindo ajustes de portas e gavetas.</p>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <section id="pedido" class="faixa-escura" aria-labelledby="titulo-pedido">
+      <div class="largura bloco pedido">
+        <div class="resumo">
+          <h2 id="titulo-pedido">Peça o seu orçamento</h2>
+          <p class="chamada" id="resumo"></p>
+          <p class="rotulo">Sua mensagem fica assim:</p>
+          <p class="mensagem" id="mensagem"></p>
+        </div>
+
+        <!-- Os campos não têm "name" de propósito: assim nada vai parar no endereço da página. -->
+        <form id="formulario" novalidate>
+          <div class="campo">
+            <label for="nome">Seu nome</label>
+            <input id="nome" type="text" autocomplete="name" maxlength="60" required aria-describedby="erro-nome">
+            <p class="erro" id="erro-nome" role="alert"></p>
+          </div>
+          <div class="campo">
+            <label for="ambiente">Ambiente</label>
+            <select id="ambiente"></select>
+          </div>
+          <div class="campo">
+            <label for="medida">Medida da parede (opcional)</label>
+            <input id="medida" type="text" autocomplete="off" maxlength="30" placeholder="Ex.: 3,20 m">
+          </div>
+          <button class="botao botao-destaque" type="submit">Enviar pelo WhatsApp</button>
+        </form>
+      </div>
+    </section>
+  </main>
+
+  <footer class="faixa-escura">
+    <p class="largura" data-config="rodape"></p>
+  </footer>
+
+  <script src="js/site.js"></script>
+</body>
+</html>

@@ -1,0 +1,39 @@
+name: Publicar site
+
+on:
+  push:
+    branches: [main]
+  workflow_dispatch:
+
+permissions:
+  contents: read
+  pages: write
+  id-token: write
+
+concurrency:
+  group: pages
+  cancel-in-progress: true
+
+jobs:
+  publicar:
+    runs-on: ubuntu-latest
+    environment:
+      name: github-pages
+      url: ${{ steps.publicacao.outputs.page_url }}
+    steps:
+      - uses: actions/checkout@v4
+      - id: pages
+        uses: actions/configure-pages@v5
+      - name: Copiar os dados do config.js para a prévia do link
+        run: node ferramentas/atualizar-previa.js
+        env:
+          ENDERECO_DO_SITE: ${{ steps.pages.outputs.base_url }}
+      - name: Separar os arquivos do site
+        run: |
+          mkdir _site
+          cp -r index.html config.js css js fontes imagens _site/
+      - uses: actions/upload-pages-artifact@v3
+        with:
+          path: _site
+      - id: publicacao
+        uses: actions/deploy-pages@v4
