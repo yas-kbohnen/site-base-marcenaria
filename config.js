@@ -10,7 +10,7 @@ window.CONFIG = {
   whatsapp: "5551993699000",
 
   // Aparece em "Vamos até a sua casa em ...".
-  cidade: "Curitiba",
+  cidade: "Dois Irmãos e região",
 
   prazo: "De 30 a 45 dias úteis",
   garantia: "5 anos",

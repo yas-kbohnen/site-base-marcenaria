@@ -213,6 +213,17 @@ main:focus { outline: none; }
 
 footer p { padding-block: 0 28px; font-size: 1rem; }
 
+/* ---------- Celular estreito ---------- */
+
+@media (max-width: 400px) {
+  /* Cinco acabamentos em uma linha: 48px de margens e 40px de espaços; o resto é dividido por 5. */
+  #acabamentos { gap: 10px; }
+  .amostra {
+    width: clamp(44px, (100vw - 88px) / 5, 52px);
+    height: clamp(44px, (100vw - 88px) / 5, 52px);
+  }
+}
+
 /* ---------- Tablet ---------- */
 
 @media (min-width: 640px) {
