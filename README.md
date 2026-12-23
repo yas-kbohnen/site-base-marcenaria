@@ -44,7 +44,7 @@ Mantenha as aspas e as vírgulas. Se a página aparecer sem textos, quase sempre
 | `previa.jpg` | JPG de 1200 x 630 px, até uns 300 KB |
 | `favicon.svg` | Ícone da aba (opcional) |
 
-As imagens atuais são ilustrações provisórias. Ao trocá-las, atualize também `descricaoFoto` no `config.js`. O [Squoosh](https://squoosh.app) converte fotos para WebP no navegador.
+As fotos atuais são exemplos da demonstração: não as use no site de um cliente. Ao trocá-las, atualize também `descricaoFoto` no `config.js`. O [Squoosh](https://squoosh.app) converte fotos para WebP no navegador.
 
 ### 4. Publique no GitHub Pages
 
