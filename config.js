@@ -9,13 +9,21 @@ window.CONFIG = {
   // Só números: 55 + DDD + telefone.
   whatsapp: "5551993699000",
 
-  // Aparece em "Vamos até a sua casa em ...".
+  // Aparece em "Atendemos ...".
   cidade: "Dois Irmãos e região",
 
   prazo: "De 30 a 45 dias úteis",
   garantia: "5 anos",
 
   rodape: "Site de demonstração. A Marcenaria Veio é fictícia.",
+
+  // Crédito de quem fez o site, no fim do rodapé. Não é dado da marcenaria.
+  desenvolvedora: {
+    mostrar: true, // false = esconde o trecho "Criado por ... Fale comigo."
+    nome: "[SEU NOME]",
+    whatsapp: "5551993699000",
+    mensagem: "Oi! Vi o site de demonstração e quero saber mais.",
+  },
 
   // Prévia do link no WhatsApp e no Google.
   descricao:
