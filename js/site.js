@@ -7,6 +7,9 @@
   // Junta espaços repetidos e tira o ponto final, que a mensagem já coloca.
   const limpar = (texto) => texto.replace(/\s+/g, " ").replace(/[\s.]+$/, "").trim();
 
+  const linkWhatsApp = (numero, texto) =>
+    `https://wa.me/${numero.replace(/\D/g, "")}?text=${encodeURIComponent(texto)}`;
+
   const escolha = {
     acabamento: CONFIG.acabamentos[0],
     puxador: CONFIG.puxadores[0],
@@ -51,6 +54,14 @@
 
   function montarAmbientes() {
     $("ambiente").append(...CONFIG.ambientes.map((a) => new Option(a.nome, a.mensagem)));
+  }
+
+  function montarCredito() {
+    const { mostrar, nome, whatsapp, mensagem } = CONFIG.desenvolvedora;
+    if (!mostrar) return;
+    $("credito-nome").textContent = nome;
+    $("credito-link").href = linkWhatsApp(whatsapp, mensagem);
+    $("credito").hidden = false;
   }
 
   /* ---------- Seletor ---------- */
@@ -121,9 +132,8 @@
       $("nome").focus();
       return;
     }
-    const numero = CONFIG.whatsapp.replace(/\D/g, "");
-    const texto = encodeURIComponent(montarMensagem(limpar($("nome").value)));
-    window.open(`https://wa.me/${numero}?text=${texto}`, "_blank", "noopener");
+    const mensagem = montarMensagem(limpar($("nome").value));
+    window.open(linkWhatsApp(CONFIG.whatsapp, mensagem), "_blank", "noopener");
   }
 
   /* ---------- Início ---------- */
@@ -131,6 +141,7 @@
   preencherTextos();
   montarProjetos();
   montarAmbientes();
+  montarCredito();
   montarOpcoes("acabamentos", "acabamento", criarAmostra);
   montarOpcoes("puxadores", "puxador", ({ nome }) => criar("button", { className: "pilula", textContent: nome }));
 

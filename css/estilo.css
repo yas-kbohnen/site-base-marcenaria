@@ -212,6 +212,8 @@ main:focus { outline: none; }
 .erro:empty { display: none; }
 
 footer p { padding-block: 0 28px; font-size: 1rem; }
+footer a { padding-block: 10px; font-weight: 600; text-underline-offset: 4px; }
+footer a:hover { color: var(--destaque); }
 
 /* ---------- Celular estreito ---------- */
 

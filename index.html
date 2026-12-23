@@ -105,7 +105,7 @@
       <ol class="etapas">
         <li>
           <h3>Medição</h3>
-          <p>Vamos até a sua casa em <span data-config="cidade"></span> e conferimos cada parede.</p>
+          <p>Atendemos <span data-config="cidade"></span>. Vamos até a sua casa e conferimos cada parede.</p>
         </li>
         <li>
           <h3>Desenho</h3>
@@ -173,7 +173,13 @@
   </main>
 
   <footer class="faixa-escura">
-    <p class="largura" data-config="rodape"></p>
+    <p class="largura">
+      <span data-config="rodape"></span>
+      <span id="credito" hidden>
+        Criado por <span id="credito-nome"></span>. Quer um assim?
+        <a id="credito-link" target="_blank" rel="noopener">Fale comigo</a>.
+      </span>
+    </p>
   </footer>
 
   <script src="js/site.js"></script>

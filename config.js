@@ -9,13 +9,21 @@ window.CONFIG = {
   // Só números: 55 + DDD + telefone.
   whatsapp: "5551993699000",
 
-  // Aparece em "Vamos até a sua casa em ...".
+  // Aparece em "Atendemos ...".
   cidade: "Dois Irmãos e região",
 
   prazo: "De 30 a 45 dias úteis",
   garantia: "5 anos",
 
   rodape: "Site de demonstração. A Marcenaria Veio é fictícia.",
+
+  // Crédito de quem fez o site, no fim do rodapé. Não é dado da marcenaria.
+  desenvolvedora: {
+    mostrar: true, // false = esconde o trecho "Criado por ... Fale comigo."
+    nome: "Yasmin Bohnen",
+    whatsapp: "5551993699000",
+    mensagem: "Oi! Vi o site de demonstração e quero saber mais.",
+  },
 
   // Prévia do link no WhatsApp e no Google.
   descricao:
@@ -52,21 +60,21 @@ window.CONFIG = {
   projetos: [
     {
       foto: "imagens/projeto-1.webp",
-      titulo: "Roupeiro com nichos",
-      local: "Quarto de casal",
-      descricaoFoto: "Ilustração de um roupeiro de madeira clara com nichos abertos ao lado de uma cama de casal",
+      titulo: "Armário sob a escada",
+      local: "Sala com escada",
+      descricaoFoto: "Armário de madeira clara sob uma escada com guarda-corpo de vidro, com portas, gavetas e nichos abertos",
     },
     {
       foto: "imagens/projeto-2.webp",
-      titulo: "Cozinha com ilha",
+      titulo: "Cozinha planejada",
       local: "Casa térrea",
-      descricaoFoto: "Ilustração de uma cozinha com armários verde sálvia e uma ilha de madeira com duas banquetas",
+      descricaoFoto: "Cozinha com armários brancos e detalhes em madeira, forno embutido e janela ao fundo",
     },
     {
       foto: "imagens/projeto-3.webp",
       titulo: "Painel de TV",
       local: "Apartamento",
-      descricaoFoto: "Ilustração de um painel ripado de nogueira com televisão e um móvel baixo suspenso",
+      descricaoFoto: "Sala com painel ripado de madeira, televisão na parede e móvel baixo com gavetas",
     },
   ],
 

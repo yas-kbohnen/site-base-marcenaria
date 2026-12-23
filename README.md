@@ -20,10 +20,11 @@ Crie um repositório novo com uma cópia destes arquivos.
 | --- | --- |
 | `nome` | Nome da marcenaria |
 | `whatsapp` | 55 + DDD + telefone, só números. Ex.: `"55DDNNNNNNNNN"` |
-| `cidade` | Completa a frase "Vamos até a sua casa em ..." |
+| `cidade` | Completa a frase "Atendemos ..." |
 | `prazo` | Completa "..., a contar da aprovação do projeto." |
 | `garantia` | Completa "..., incluindo ajustes de portas e gavetas." |
 | `rodape` | Texto do rodapé. **Troque o aviso de demonstração** |
+| `desenvolvedora` | Crédito de quem fez o site: nome, WhatsApp e mensagem. Não é dado da marcenaria. Use `mostrar: false` para esconder |
 | `descricao` | Texto da prévia do link no WhatsApp e no Google |
 | `endereco` | Endereço do site, com `https://` e `/` no fim |
 | `esconderDoGoogle` | `false` para um cliente de verdade |
@@ -43,7 +44,7 @@ Mantenha as aspas e as vírgulas. Se a página aparecer sem textos, quase sempre
 | `previa.jpg` | JPG de 1200 x 630 px, até uns 300 KB |
 | `favicon.svg` | Ícone da aba (opcional) |
 
-As imagens atuais são ilustrações provisórias. Ao trocá-las, atualize também `descricaoFoto` no `config.js`. O [Squoosh](https://squoosh.app) converte fotos para WebP no navegador.
+As fotos atuais são exemplos da demonstração: não as use no site de um cliente. Ao trocá-las, atualize também `descricaoFoto` no `config.js`. O [Squoosh](https://squoosh.app) converte fotos para WebP no navegador.
 
 ### 4. Publique no GitHub Pages
 
@@ -56,6 +57,7 @@ No plano gratuito do GitHub, o Pages só funciona em repositórios públicos.
 ### 5. Confira
 
 - [ ] O botão abre a conversa com o número certo
+- [ ] O "Fale comigo" do rodapé abre a conversa com quem fez o site, ou está escondido
 - [ ] Nome, cidade, prazo, garantia e rodapé são do cliente
 - [ ] O link enviado no WhatsApp mostra título e imagem (o WhatsApp guarda prévias antigas; para testar de novo, acrescente `?v=2` ao link)
 
