@@ -20,7 +20,7 @@ window.CONFIG = {
   // Crédito de quem fez o site, no fim do rodapé. Não é dado da marcenaria.
   desenvolvedora: {
     mostrar: true, // false = esconde o trecho "Criado por ... Fale comigo."
-    nome: "[SEU NOME]",
+    nome: "Yasmin Bohnen",
     whatsapp: "5551993699000",
     mensagem: "Oi! Vi o site de demonstração e quero saber mais.",
   },
