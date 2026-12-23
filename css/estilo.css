@@ -1,0 +1,240 @@
+@font-face {
+  font-family: "Outfit";
+  src: url("../fontes/outfit.woff2") format("woff2");
+  font-weight: 100 900;
+  font-display: swap;
+}
+
+/* As cores são substituídas pelas do config.js. */
+:root {
+  --fundo: #dfe8e1;
+  --texto: #17382b;
+  --destaque: #e9b44c;
+  --branco: #ffffff;
+  --acabamento: #c08a55;
+
+  --contorno: color-mix(in srgb, var(--texto) 60%, var(--fundo));
+  --foco: var(--texto);
+  --parede: color-mix(in srgb, var(--fundo) 35%, var(--branco));
+  --piso: color-mix(in srgb, var(--fundo) 81%, var(--texto));
+}
+
+*, *::before, *::after { box-sizing: border-box; }
+
+html {
+  scroll-behavior: smooth;
+  -webkit-text-size-adjust: 100%;
+  text-size-adjust: 100%;
+}
+
+body {
+  margin: 0;
+  background: var(--fundo);
+  color: var(--texto);
+  font: 400 1.125rem/1.5 "Outfit", system-ui, sans-serif;
+}
+
+h1, h2, h3, p, ol, figure { margin: 0; }
+
+h1, h2, h3 { font-weight: 600; text-wrap: balance; }
+h1 { font-size: clamp(2.375rem, 5vw, 3.875rem); line-height: 1.04; letter-spacing: -0.02em; }
+h2 { font-size: clamp(2rem, 4vw, 2.5rem); line-height: 1.1; letter-spacing: -0.01em; }
+h3 { font-size: 1.375rem; line-height: 1.3; }
+
+a { color: inherit; }
+button, input, select { font: inherit; color: inherit; }
+button { cursor: pointer; }
+
+:focus-visible { outline: 3px solid var(--foco); outline-offset: 4px; }
+main:focus { outline: none; }
+
+/* ---------- Peças comuns ---------- */
+
+.largura { width: 100%; max-width: 1180px; margin-inline: auto; padding-inline: 24px; }
+.bloco { display: grid; gap: 32px; padding-block: 56px; }
+.faixa-branca { background: var(--branco); }
+.faixa-escura { background: var(--texto); color: var(--branco); --foco: var(--destaque); }
+.chamada { max-width: 26em; font-size: 1.25rem; }
+.rotulo { font-weight: 600; }
+.aviso { padding-block: 16px; font-weight: 600; }
+
+.botao {
+  display: inline-block;
+  padding: 16px 28px;
+  border: 0;
+  border-radius: 30px;
+  background: var(--texto);
+  color: var(--branco);
+  font-weight: 600;
+  text-align: center;
+  text-decoration: none;
+}
+.botao:hover { background: color-mix(in srgb, var(--texto) 86%, var(--branco)); }
+
+.botao-destaque { min-height: 58px; background: var(--destaque); color: var(--texto); font-size: 1.25rem; }
+.botao-destaque:hover { background: color-mix(in srgb, var(--destaque) 82%, var(--branco)); }
+
+.pular { position: absolute; left: 24px; top: -100px; z-index: 3; padding: 12px 20px; background: var(--branco); }
+.pular:focus { top: 12px; }
+
+/* ---------- Topo ---------- */
+
+.topo {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  justify-content: space-between;
+  gap: 4px 32px;
+  padding-block: 16px;
+}
+.marca { font-size: 1.5rem; font-weight: 700; }
+.topo nav { display: flex; flex-wrap: wrap; gap: 0 20px; }
+.topo nav a { padding-block: 10px; text-decoration: none; }
+.topo nav a:hover { text-decoration: underline; text-underline-offset: 5px; }
+
+/* ---------- Seletor ---------- */
+
+.seletor { display: grid; gap: 24px; padding-block: 12px 56px; }
+.seletor-texto { display: grid; gap: 18px; }
+
+/* No celular o roupeiro fica preso no topo enquanto a pessoa troca a cor. */
+.palco {
+  position: sticky;
+  top: 0;
+  z-index: 1;
+  margin-inline: -24px;
+  /* Continua a parede e o piso do desenho até as bordas (o piso começa em 470 de 560). */
+  background: linear-gradient(var(--parede) 83.93%, var(--piso) 0);
+}
+#roupeiro { display: block; width: 100%; height: auto; max-height: 45vh; max-height: 45svh; }
+
+.controles { display: grid; gap: 24px; justify-items: start; }
+/* Evita que o roupeiro fixo cubra o botão focado pelo teclado. */
+.controles :is(button, a) { scroll-margin-top: calc(45vh + 60px); }
+.opcoes { display: flex; flex-wrap: wrap; gap: 12px; margin-top: 12px; }
+
+.amostra {
+  width: 52px;
+  height: 52px;
+  padding: 0;
+  border: 3px solid var(--fundo);
+  border-radius: 50%;
+  background: var(--cor);
+  box-shadow: 0 0 0 1px var(--contorno);
+}
+.amostra[aria-pressed="true"] { box-shadow: 0 0 0 3px var(--texto); }
+.amostra:focus-visible { outline-offset: 6px; }
+
+.pilula {
+  min-height: 46px;
+  padding: 8px 20px;
+  border: 2px solid var(--texto);
+  border-radius: 24px;
+  background: transparent;
+}
+.pilula[aria-pressed="true"] { background: var(--texto); color: var(--branco); }
+
+/* Desenho do roupeiro */
+.parede, .claro { fill: var(--parede); }
+.piso { fill: var(--piso); }
+.sombra { fill: var(--texto); opacity: 0.25; }
+.madeira { fill: var(--acabamento); transition: fill 0.2s; }
+.nicho { fill: var(--texto); opacity: 0.62; }
+.amarelo { fill: var(--destaque); }
+.verde { fill: color-mix(in srgb, var(--fundo) 60%, var(--texto)); }
+.juntas { fill: none; stroke: var(--texto); stroke-opacity: 0.5; stroke-width: 2.5; }
+.puxador { fill: none; stroke: var(--texto); }
+.puxador[hidden] { display: none; }
+.puxador-barra { stroke-width: 6; stroke-linecap: round; }
+.puxador-cava { stroke-width: 4; }
+
+/* ---------- Projetos ---------- */
+
+.projetos { display: grid; gap: 32px 24px; }
+.projetos img {
+  display: block;
+  width: 100%;
+  height: auto;
+  aspect-ratio: 1;
+  object-fit: cover;
+  border-radius: 20px;
+  background: var(--fundo);
+}
+.projetos figcaption { display: grid; padding-top: 14px; }
+.projetos strong { font-weight: 600; }
+
+/* ---------- Etapas ---------- */
+
+.etapas { display: grid; gap: 32px; padding: 0; list-style: none; counter-reset: etapa; }
+.etapas li { display: grid; gap: 8px; align-content: start; counter-increment: etapa; }
+.etapas li::before { content: counter(etapa); font-size: 2.75rem; font-weight: 600; line-height: 1; }
+
+/* ---------- Dúvidas ---------- */
+
+.respostas { display: grid; gap: 26px; }
+.respostas h3 { margin-bottom: 4px; }
+
+/* ---------- Pedido ---------- */
+
+.pedido { gap: 40px; }
+.resumo { display: grid; gap: 18px; align-content: start; }
+.mensagem {
+  padding: 20px 24px;
+  border-radius: 20px;
+  background: var(--fundo);
+  color: var(--texto);
+  overflow-wrap: anywhere;
+}
+
+#formulario { display: grid; gap: 20px; align-content: start; }
+.campo { display: grid; gap: 8px; }
+.campo input, .campo select {
+  width: 100%;
+  min-height: 52px;
+  padding: 12px 16px;
+  border: 0;
+  border-radius: 12px;
+  background: var(--branco);
+  color: var(--texto);
+}
+.campo select { border-right: 12px solid var(--branco); }
+.campo ::placeholder { color: color-mix(in srgb, var(--texto) 72%, var(--branco)); opacity: 1; }
+.campo [aria-invalid="true"] { box-shadow: 0 0 0 3px var(--destaque); }
+.erro { color: var(--destaque); font-weight: 600; }
+.erro:empty { display: none; }
+
+footer p { padding-block: 0 28px; font-size: 1rem; }
+
+/* ---------- Tablet ---------- */
+
+@media (min-width: 640px) {
+  .bloco { padding-block: 72px; }
+  .projetos { grid-template-columns: repeat(3, 1fr); }
+  .etapas { grid-template-columns: repeat(2, 1fr); }
+}
+
+/* ---------- Computador ---------- */
+
+@media (min-width: 900px) {
+  .topo { padding-block: 24px; }
+  .seletor {
+    grid-template-columns: minmax(0, 5fr) minmax(0, 9fr);
+    gap: 26px 48px;
+    padding-block: 24px 80px;
+  }
+  .seletor-texto { align-self: end; }
+  .controles { align-self: start; }
+  .palco { position: static; grid-area: 1 / 2 / span 2; align-self: center; margin-inline: 0; }
+  #roupeiro { max-height: none; }
+  .controles :is(button, a) { scroll-margin-top: 0; }
+
+  .bloco { padding-block: 80px; }
+  .etapas { grid-template-columns: repeat(4, 1fr); }
+  .duvidas { grid-template-columns: 1fr 2fr; }
+  .pedido { grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 56px; }
+}
+
+@media (prefers-reduced-motion: reduce) {
+  html { scroll-behavior: auto; }
+  .madeira { transition: none; }
+}
