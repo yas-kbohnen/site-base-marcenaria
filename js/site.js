@@ -84,7 +84,7 @@
     const medida = limpar($("medida").value);
     const parede = medida ? `, parede de ${medida}` : "";
     return (
-      `Oi! Sou ${nome}. Quero um orçamento: ${$("ambiente").value}${parede}. ` +
+      `Oi! Sou ${nome}. Quero um orçamento para ${$("ambiente").value}${parede}. ` +
       `Gostei do acabamento ${minusculas(escolha.acabamento.nome)} ` +
       `com puxador ${minusculas(escolha.puxador.nome)}.`
     );
