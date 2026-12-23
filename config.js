@@ -6,8 +6,8 @@
 window.CONFIG = {
   nome: "Marcenaria Veio",
 
-  // Só números: 55 + DDD + telefone. Este número é propositalmente inválido.
-  whatsapp: "5500000000000",
+  // Só números: 55 + DDD + telefone.
+  whatsapp: "5551993699000",
 
   // Aparece em "Vamos até a sua casa em ...".
   cidade: "Curitiba",

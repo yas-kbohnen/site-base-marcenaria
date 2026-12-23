@@ -2,7 +2,7 @@
 
 Site de página única para marcenarias. A pessoa escolhe o acabamento e o puxador, vê o roupeiro mudar e envia o pedido de orçamento pelo WhatsApp.
 
-A Marcenaria Veio é fictícia. Cidade, prazo e garantia são exemplos, e o número de WhatsApp é inválido de propósito.
+A Marcenaria Veio é fictícia. Cidade, prazo e garantia são exemplos. O número de WhatsApp é real e serve só para testes: troque-o ao adaptar o site.
 
 Feito em HTML, CSS e JavaScript puros, sem framework e sem dependências. Para ver no computador, abra o `index.html` no navegador.
 
